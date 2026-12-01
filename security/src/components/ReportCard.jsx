@@ -1,14 +1,31 @@
 import React from 'react';
 import { useState, useRef, useEffect } from 'react';
-import { MoreVertical } from 'lucide-react';
+import { MoreVertical, Clock, CloudSun } from 'lucide-react';
 import axios from '../utils/axiosInstance';
 import { toast } from 'react-toastify';
 import ConfirmDel from './ConfirmDel';
+import { currentTheme } from '../utils/cabangTheme';
 
 const JENIS_OPTIONS = ['Luar Gedung', 'Dalam Gedung', 'Serah Terima', 'Kegiatan', 'Lain'];
 
+const JENIS_CHIP = {
+  'Luar Gedung': 'bg-sky-50 text-sky-700',
+  'Dalam Gedung': 'bg-teal-50 text-teal-700',
+  'Serah Terima': 'bg-amber-50 text-amber-700',
+  'Kegiatan': 'bg-emerald-50 text-emerald-700',
+  'Lain': 'bg-slate-100 text-slate-600',
+};
+
 const inputClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10';
+  'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20';
+
+const initials = (name = '') =>
+  name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('') || '?';
 
 const ReportCard = ({
   id_laporan,
@@ -30,6 +47,7 @@ const ReportCard = ({
   const [selectedImage, setSelectedImage] = useState(null);
   const [showEditForm, setShowEditForm] = useState(false);
   const menuRef = useRef(null);
+  const theme = currentTheme();
   const [fotoLamaTerhapus, setFotoLamaTerhapus] = useState([]);
   const [showConfirm, setShowConfirm] = useState(false);
 
@@ -98,7 +116,7 @@ const ReportCard = ({
       for (const id of fotoLamaTerhapus) {
         await axios.delete(`http://localhost:5000/api/laporan/foto/${id}`);
         toast.success('Foto berhasil dihapus', {
-          style: { backgroundColor: '#7c3aed', color: 'white' }
+          style: { backgroundColor: '#4f46e5', color: 'white' }
         });
       }
 
@@ -115,7 +133,7 @@ const ReportCard = ({
       setShowEditForm(false);
 
       toast.success('Laporan berhasil diperbarui', {
-        style: { backgroundColor: '#7c3aed', color: 'white' }
+        style: { backgroundColor: '#4f46e5', color: 'white' }
       });
     } catch (err) {
       // Gagal: tampilkan error saja, jangan lanjut ke pesan sukses
@@ -160,25 +178,36 @@ const ReportCard = ({
   };
 
   return (
-    <div className="relative mb-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <article className="relative mb-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+      {/* Header: identitas petugas */}
+      <div className="flex items-center gap-3 pr-8">
+        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white ${theme.solid}`}>
+          {initials(name)}
+        </div>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold text-slate-900">{name}</p>
+          <p className="truncate text-xs text-slate-500">{nip} · {location}</p>
+        </div>
+      </div>
+
       {canDelete && (
         <div className="absolute right-3 top-3" ref={menuRef}>
           <button
             onClick={() => setShowMenu(!showMenu)}
-            className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
             <MoreVertical className="h-4 w-4" />
           </button>
           {showMenu && (
-            <div className="absolute right-0 top-8 z-10 min-w-28 overflow-hidden rounded-lg border border-slate-200 bg-white text-sm shadow-lg">
+            <div className="absolute right-0 top-9 z-10 min-w-28 overflow-hidden rounded-xl border border-slate-200 bg-white text-sm shadow-lg">
               <button
-                className="block w-full px-4 py-2 text-left text-slate-700 hover:bg-slate-50"
+                className="block w-full px-4 py-2.5 text-left text-slate-700 hover:bg-slate-50"
                 onClick={openEditForm}
               >
                 Edit
               </button>
               <button
-                className="block w-full px-4 py-2 text-left text-red-600 hover:bg-red-50"
+                className="block w-full px-4 py-2.5 text-left text-red-600 hover:bg-red-50"
                 onClick={() => {
                   setShowConfirm(true);
                   setShowMenu(false);
@@ -191,20 +220,24 @@ const ReportCard = ({
         </div>
       )}
 
-      <div className="mb-3 flex items-center gap-3 pr-8">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100">
-          <svg className="h-5 w-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M5.121 17.804A9 9 0 1118.88 17.804M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-        </div>
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-slate-900">{name}</p>
-          <p className="truncate text-xs text-slate-500">{nip} · {location}</p>
-        </div>
+      {/* Judul & chip */}
+      <h3 className="mt-4 text-base font-semibold leading-snug text-slate-900">{judul}</h3>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${JENIS_CHIP[jenis] || JENIS_CHIP['Lain']}`}>
+          {jenis}
+        </span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+          <CloudSun className="h-3 w-3" />
+          {cuaca}
+        </span>
       </div>
 
+      {/* Deskripsi */}
+      <p className="mt-3 line-clamp-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-600">{message}</p>
+
+      {/* Foto */}
       {foto.length > 0 && (
-        <div className="mb-3 flex gap-2 overflow-x-auto">
+        <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1">
           {foto.map((src, index) => {
             const path = typeof src === 'string' ? src : src.foto_path;
             return (
@@ -212,7 +245,7 @@ const ReportCard = ({
                 key={index}
                 src={`http://localhost:5000/uploads/${path}`}
                 alt={`foto-${index}`}
-                className="h-20 w-28 shrink-0 cursor-pointer rounded-lg object-cover transition hover:opacity-90"
+                className="h-20 w-28 shrink-0 cursor-pointer rounded-xl object-cover ring-1 ring-slate-200 transition hover:opacity-90"
                 onClick={() => setSelectedImage(path)}
               />
             );
@@ -220,15 +253,12 @@ const ReportCard = ({
         </div>
       )}
 
-      <div className="space-y-1 text-sm text-slate-700">
-        <p><span className="font-medium text-slate-900">Jenis:</span> {jenis}</p>
-        <p><span className="font-medium text-slate-900">Judul:</span> {judul}</p>
-        <p><span className="font-medium text-slate-900">Cuaca:</span> {cuaca}</p>
-        <p className="mt-2 whitespace-pre-wrap border-t border-slate-100 pt-2 leading-relaxed">{message}</p>
-      </div>
-
-      <div className="mt-3 text-right text-xs text-slate-500">
-        {getDayName(date)} · {time} WIB · {new Date(date).toLocaleDateString('id-ID')}
+      {/* Footer: waktu */}
+      <div className="mt-3 flex items-center gap-1.5 border-t border-slate-100 pt-3 text-xs text-slate-500">
+        <Clock className="h-3.5 w-3.5" />
+        <span>
+          {getDayName(date)} · {time} WIB · {new Date(date).toLocaleDateString('id-ID')}
+        </span>
       </div>
 
       {selectedImage && (
@@ -239,14 +269,14 @@ const ReportCard = ({
           <img
             src={`http://localhost:5000/uploads/${selectedImage}`}
             alt="Preview"
-            className="mx-auto max-h-[70vh] rounded-lg"
+            className="mx-auto max-h-[70vh] rounded-2xl"
           />
           <button
             onClick={(e) => {
               e.stopPropagation();
               handleManualDownload(selectedImage);
             }}
-            className="mt-4 rounded-lg bg-white px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-100"
+            className="mt-4 rounded-xl bg-white px-5 py-2.5 text-sm font-medium text-slate-900 hover:bg-slate-100"
           >
             Download
           </button>
@@ -254,9 +284,9 @@ const ReportCard = ({
       )}
 
       {showEditForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 sm:items-center sm:p-4">
           <div
-            className="max-h-[90vh] w-full max-w-md space-y-4 overflow-auto rounded-xl bg-white p-5 shadow-xl"
+            className="max-h-[90vh] w-full max-w-md space-y-4 overflow-auto rounded-t-3xl bg-white p-5 shadow-xl sm:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-lg font-semibold text-slate-900">Edit Laporan</h2>
@@ -300,7 +330,7 @@ const ReportCard = ({
                   <div key={i} className="relative h-20 w-20">
                     <img
                       src={`http://localhost:5000/uploads/${f.foto_path}`}
-                      className="h-full w-full rounded-lg object-cover"
+                      className="h-full w-full rounded-xl object-cover"
                     />
                     <button
                       onClick={() => handleDeleteFotoLama(f.id_foto)}
@@ -321,12 +351,12 @@ const ReportCard = ({
                 multiple
                 accept="image/*"
                 onChange={handleFotoBaru}
-                className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm file:font-medium file:text-slate-700 hover:file:bg-slate-200"
+                className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-xl file:border-0 file:bg-indigo-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-indigo-700 hover:file:bg-indigo-100"
               />
               <div className="mt-2 flex flex-wrap gap-2">
                 {previewBaru.map((src, i) => (
                   <div key={i} className="relative h-20 w-20">
-                    <img src={src} alt={`preview-${i}`} className="h-full w-full rounded-lg object-cover" />
+                    <img src={src} alt={`preview-${i}`} className="h-full w-full rounded-xl object-cover" />
                     <button
                       onClick={() => {
                         setFotoBaru((prev) => prev.filter((_, idx) => idx !== i));
@@ -345,13 +375,13 @@ const ReportCard = ({
             <div className="flex gap-3 pt-2">
               <button
                 onClick={() => setShowEditForm(false)}
-                className="flex-1 rounded-lg border border-slate-300 bg-white py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="flex-1 rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
                 Batal
               </button>
               <button
                 onClick={handleSubmitUpdate}
-                className="flex-1 rounded-lg bg-slate-900 py-2 text-sm font-medium text-white hover:bg-slate-700"
+                className={`flex-1 rounded-xl py-2.5 text-sm font-semibold text-white shadow-sm ${theme.solid} ${theme.hover} ${theme.shadow}`}
               >
                 Simpan
               </button>
@@ -368,7 +398,7 @@ const ReportCard = ({
           setShowConfirm(false);
         }}
       />
-    </div>
+    </article>
   );
 };
 

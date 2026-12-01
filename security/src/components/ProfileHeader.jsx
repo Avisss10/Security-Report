@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { User, MapPin, LogOut, BadgeCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ConLogout from './ConLogout';
+import { cabangTheme } from '../utils/cabangTheme';
 
 const ProfileHeader = () => {
   const navigate = useNavigate();
@@ -13,25 +14,7 @@ const ProfileHeader = () => {
     location: localStorage.getItem('nama_cabang') || '-',
   };
 
-  // Fungsi normalisasi nama cabang
-  const normalize = (str) => (str || '').toLowerCase().replace(/\s+/g, ' ').trim();
-
-  // Fungsi untuk mapping warna cabang (dengan partial match)
-  const getCabangColor = (cabang) => {
-    const merah = ['Witel', 'STO Tanjung Priok'];
-    const hijau = ['STO Mangga Besar', 'Pademangan', 'Mangga Dua'];
-    const ungu = ['STO Cilincing', 'STO Marunda', 'Gudang Marunda'];
-    const biru = ['STO Sunter', 'STO Kelapa Gading', 'Yanum Kelapa Gading'];
-    const hitam = ['STO Kota', 'STO Muara Karang'];
-
-    const norm = normalize(cabang);
-    if (merah.map(normalize).some(n => norm.includes(n))) return 'bg-red-500';
-    if (hijau.map(normalize).some(n => norm.includes(n))) return 'bg-green-500';
-    if (ungu.map(normalize).some(n => norm.includes(n))) return 'bg-purple-700';
-    if (biru.map(normalize).some(n => norm.includes(n))) return 'bg-blue-500';
-    if (hitam.map(normalize).some(n => norm.includes(n))) return 'bg-slate-900';
-    return 'bg-slate-300'; // default
-  };
+  const theme = cabangTheme(userInfo.location);
 
   const handleLogoutClick = () => {
     setLogoutModalOpen(true);
@@ -56,7 +39,7 @@ const ProfileHeader = () => {
   return (
     <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       {/* Cover: warna sesuai cabang */}
-      <div className={`h-24 ${getCabangColor(userInfo.location)}`}></div>
+      <div className={`h-24 ${theme.solid}`}></div>
 
       {/* Logout Button */}
       <button

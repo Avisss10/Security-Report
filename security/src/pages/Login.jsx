@@ -43,12 +43,12 @@ const Login = () => {
   };
 
   const inputClass =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10';
+    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#D62027] focus:outline-none focus:ring-2 focus:ring-[#D62027]/20';
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4">
       <div className="mb-8 flex flex-col items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#D62027]">
           <Shield className="h-6 w-6 text-white" />
         </div>
         <div className="text-sm font-semibold tracking-widest text-slate-900">SECURITY REPORT</div>
@@ -83,7 +83,7 @@ const Login = () => {
           </div>
           <button
             type="submit"
-            className="w-full rounded-lg bg-slate-900 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700"
+            className="w-full rounded-lg bg-[#D62027] py-2.5 text-sm font-semibold text-white transition hover:bg-[#B01B21]"
           >
             Login
           </button>

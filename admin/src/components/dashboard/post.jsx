@@ -6,7 +6,7 @@ import { ui } from '../../styles/ui';
 const CABANG_BORDER = [
   { names: ['Witel', 'STO Tanjung Priok'], cls: 'border-l-red-500' },
   { names: ['STO Mangga Besar', 'Pademangan', 'Mangga Dua'], cls: 'border-l-green-500' },
-  { names: ['STO Cilincing', 'STO Marunda', 'Gudang Marunda'], cls: 'border-l-purple-700' },
+  { names: ['STO Cilincing', 'STO Marunda', 'Gudang Marunda'], cls: 'border-l-teal-600' },
   { names: ['STO Sunter', 'STO Kelapa Gading', 'Yanum Kelapa Gading'], cls: 'border-l-blue-500' },
   { names: ['STO Kota', 'STO Muara Karang'], cls: 'border-l-black' },
 ];

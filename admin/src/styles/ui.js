@@ -37,7 +37,7 @@ export const jenisColor = {
   keamanan: 'bg-blue-50 text-blue-700',
   kebersihan: 'bg-green-50 text-green-700',
   pemeliharaan: 'bg-orange-50 text-orange-700',
-  lainnya: 'bg-purple-50 text-purple-700',
+  lainnya: 'bg-teal-50 text-teal-700',
 };
 
 export const cuacaColor = {

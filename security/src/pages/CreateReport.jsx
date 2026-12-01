@@ -5,14 +5,16 @@ import { ImagePlus, Shield } from 'lucide-react';
 import { toast, ToastContainer } from 'react-toastify';
 import axios from '../utils/axiosInstance';
 import '../styles/toastStyles.css';
+import { currentTheme } from '../utils/cabangTheme';
 
 const JENIS_OPTIONS = ['Luar Gedung', 'Dalam Gedung', 'Serah Terima', 'Kegiatan', 'Lain'];
 
 const inputClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10';
+  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20';
 
 const CreateReport = () => {
   const navigate = useNavigate();
+  const theme = currentTheme();
 
   const [jenis, setJenis] = useState('');
   const [judul, setJudul] = useState('');
@@ -86,7 +88,7 @@ const CreateReport = () => {
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900">
+            <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${theme.solid}`}>
               <Shield className="h-4 w-4 text-white" />
             </div>
             <div className="text-xs font-semibold leading-tight tracking-widest text-slate-900">
@@ -102,7 +104,7 @@ const CreateReport = () => {
               Cancel
             </button>
             <button
-              className="rounded-lg bg-slate-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-slate-700"
+              className={`rounded-lg px-4 py-1.5 text-sm font-medium text-white ${theme.solid} ${theme.hover}`}
               onClick={openReview}
             >
               Review
@@ -232,7 +234,7 @@ const CreateReport = () => {
                   Edit
                 </button>
                 <button
-                  className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+                  className={`rounded-lg px-4 py-2 text-sm font-medium text-white ${theme.solid} ${theme.hover}`}
                   onClick={() => {
                     closeReview();
                     handleSubmit();
