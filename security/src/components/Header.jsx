@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Shield, LayoutDashboard, UserRound } from 'lucide-react';
+import { LayoutDashboard, UserRound } from 'lucide-react';
 import { currentTheme } from '../utils/cabangTheme';
 
 const navItems = [
@@ -21,9 +21,7 @@ const Header = () => {
       {/* Top bar */}
       <header className="fixed inset-x-0 top-0 z-40 bg-white/80 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-2xl items-center gap-2.5 px-4">
-          <div className={`flex h-8 w-8 items-center justify-center rounded-xl shadow-sm ${theme.solid} ${theme.shadow}`}>
-            <Shield className="h-4 w-4 text-white" />
-          </div>
+          <img src="/telkom-logo.png" alt="Telkom Indonesia" className="h-7" />
           <span className="text-sm font-semibold tracking-tight text-slate-900">Security Report</span>
         </div>
       </header>

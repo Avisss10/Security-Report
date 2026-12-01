@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import ReactDOM from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { ImagePlus, Shield } from 'lucide-react';
+import { ImagePlus } from 'lucide-react';
 import { toast, ToastContainer } from 'react-toastify';
 import axios from '../utils/axiosInstance';
 import '../styles/toastStyles.css';
@@ -88,9 +88,7 @@ const CreateReport = () => {
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${theme.solid}`}>
-              <Shield className="h-4 w-4 text-white" />
-            </div>
+            <img src="/telkom-logo.png" alt="Telkom Indonesia" className="h-7" />
             <div className="text-xs font-semibold leading-tight tracking-widest text-slate-900">
               SECURITY REPORT
             </div>

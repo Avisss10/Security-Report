@@ -52,12 +52,12 @@ const Login = ({ onLogin }) => {
         <div className="mb-8 flex flex-col items-center gap-3">
           <img src="/telkom-logo.png" alt="Telkom Indonesia" className="h-20" />
           <div className="text-center">
-            <p className="text-sm font-semibold tracking-widest text-slate-900">SECURITY REPORT</p>
+            <p className="text-sm font-semibold tracking-widest text-slate-900">ADMIN PANEL</p>
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-          <h2 className="mb-6 text-xl font-semibold text-slate-900">Login</h2>
+          <h2 className="mb-6 text-xl font-semibold text-slate-900">Login Admin</h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label htmlFor="login-nip" className={ui.label}>NIP</label>

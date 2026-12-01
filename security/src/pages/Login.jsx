@@ -52,7 +52,7 @@ const Login = () => {
       </div>
 
       <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-5 text-lg font-semibold text-slate-900">Login</h2>
+        <h2 className="mb-5 text-lg font-semibold text-slate-900">Login Petugas</h2>
         <form onSubmit={handleLogin} className="space-y-4">
           {error && <div className="text-sm text-red-600">{error}</div>}
 
