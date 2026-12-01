@@ -7,10 +7,11 @@ const FloatingCreateButton = () => {
 
   return (
     <button
-      className="fixed bottom-24 right-6 bg-gradient-to-r from-purple-600 to-blue-600 text-white p-4 rounded-full shadow-lg hover:scale-105 transition-transform"
+      aria-label="Buat laporan"
+      className="fixed bottom-24 right-6 flex h-14 w-14 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition hover:bg-slate-700"
       onClick={() => navigate('/create')}
     >
-      <Plus className="w-6 h-6" />
+      <Plus className="h-6 w-6" />
     </button>
   );
 };

@@ -15,40 +15,37 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-white shadow-sm z-50">
-      <div className="px-0 pt-3 pb-0">
-        {/* Logo horizontal */}
-        <div className="flex items-center justify-center space-x-2">
-          <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
-            <Shield className="w-5 h-5 text-white" />
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-white">
+      <div className="mx-auto max-w-2xl px-4 pt-3">
+        {/* Logo */}
+        <div className="flex items-center justify-center gap-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900">
+            <Shield className="h-4 w-4 text-white" />
           </div>
-          <div className="leading-tight">
-            <div className="text-sm font-bold text-purple-600">SECURITY</div>
-            <div className="text-sm text-purple-500 font-bold">REPORT</div>
+          <div className="text-xs font-semibold leading-tight tracking-widest text-slate-900">
+            SECURITY REPORT
           </div>
         </div>
 
-        {/* Tab navigation below logo */}
-        <div className="mt-4 border-b border-gray-200">
-          <div className="flex justify-around">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                className={`flex flex-col items-center pb-2 transition-all duration-200 ${
-                  isActive(item.path) ? 'text-black font-semibold' : 'text-gray-600'
+        {/* Tab navigation */}
+        <nav className="mt-3 flex justify-around">
+          {navItems.map((item) => (
+            <Link
+              key={item.name}
+              to={item.path}
+              className={`flex flex-col items-center pb-2 text-sm transition ${
+                isActive(item.path) ? 'font-semibold text-slate-900' : 'text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              <span>{item.name}</span>
+              <span
+                className={`mt-1.5 h-0.5 w-8 rounded-full ${
+                  isActive(item.path) ? 'bg-slate-900' : 'bg-transparent'
                 }`}
-              >
-                <span className="text-sm">{item.name}</span>
-                <div
-                  className={`mt-1 h-1 w-6 rounded-full ${
-                    isActive(item.path) ? 'bg-purple-600' : 'bg-transparent'
-                  }`}
-                ></div>
-              </Link>
-            ))}
-          </div>
-        </div>
+              ></span>
+            </Link>
+          ))}
+        </nav>
       </div>
     </header>
   );

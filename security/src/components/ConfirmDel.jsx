@@ -4,20 +4,20 @@ const ConfirmDel = ({ open, onClose, onConfirm }) => {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow p-6 max-w-sm w-full">
-        <h2 className="text-lg font-semibold mb-4">Konfirmasi Hapus</h2>
-        <p className="text-sm text-gray-600 mb-6">Yakin ingin menghapus laporan ini?</p>
-        <div className="flex justify-center gap-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+      <div className="w-full max-w-sm rounded-xl bg-white p-6 shadow-xl">
+        <h2 className="mb-2 text-lg font-semibold text-slate-900">Konfirmasi Hapus</h2>
+        <p className="mb-6 text-sm text-slate-500">Yakin ingin menghapus laporan ini?</p>
+        <div className="flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded bg-gray-300 text-black text-base hover:bg-gray-400"
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             Batal
           </button>
           <button
             onClick={onConfirm}
-            className="px-5 py-2 rounded bg-red-600 text-white text-base hover:bg-red-700"
+            className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
           >
             Hapus
           </button>

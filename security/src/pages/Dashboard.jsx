@@ -61,11 +61,13 @@ const Dashboard = () => {
   return (
     <>
       <Header />
-      <main ref={mainRef} className="pt-28 px-4 overflow-auto max-h-screen">
+      <main ref={mainRef} className="mx-auto max-w-2xl overflow-auto px-4 pb-28 pt-28 max-h-screen">
         {loading ? (
           <LoadingSpinner />
         ) : laporan.length === 0 ? (
-          <p className="text-sm text-gray-500 mt-4">Belum ada laporan hari ini.</p>
+          <div className="mt-12 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+            Belum ada laporan hari ini.
+          </div>
         ) : (
           laporan.map((lapor) => (
             <ReportCard

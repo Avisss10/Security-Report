@@ -2,8 +2,8 @@ import React from 'react';
 
 const LoadingSpinner = () => {
   return (
-    <div className="flex justify-center items-center min-h-screen">
-      <div className="w-12 h-12 border-4 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="h-10 w-10 animate-spin rounded-full border-2 border-slate-200 border-t-slate-900"></div>
     </div>
   );
 };

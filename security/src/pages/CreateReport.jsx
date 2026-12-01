@@ -6,6 +6,11 @@ import { toast, ToastContainer } from 'react-toastify';
 import axios from '../utils/axiosInstance';
 import '../styles/toastStyles.css';
 
+const JENIS_OPTIONS = ['Luar Gedung', 'Dalam Gedung', 'Serah Terima', 'Kegiatan', 'Lain'];
+
+const inputClass =
+  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10';
+
 const CreateReport = () => {
   const navigate = useNavigate();
 
@@ -13,8 +18,8 @@ const CreateReport = () => {
   const [judul, setJudul] = useState('');
   const [cuaca, setCuaca] = useState('');
   const [message, setMessage] = useState('');
-  const [images, setImages] = useState([]);        
-  const [imageFiles, setImageFiles] = useState([]); 
+  const [images, setImages] = useState([]);
+  const [imageFiles, setImageFiles] = useState([]);
   const [showReview, setShowReview] = useState(false);
   const [modalImage, setModalImage] = useState(null);
 
@@ -76,174 +81,182 @@ const CreateReport = () => {
   };
 
   return (
-    <div className="min-h-screen p-4 relative">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
-            <Shield className="w-5 h-5 text-white" />
-          </div>
-          <div className="leading-tight">
-            <div className="text-sm font-bold text-purple-600">SECURITY</div>
-            <div className="text-sm text-purple-500 font-bold">REPORT</div>
-          </div>
-        </div>
-
-        <div className="space-x-2">
-          <button
-            className="border border-black px-4 py-1 rounded-full text-sm"
-            onClick={() => navigate('/dashboard')}
-          >
-            Cancel
-          </button>
-          <button
-            className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-4 py-1 rounded-full text-sm"
-            onClick={openReview}
-          >
-            Review
-          </button>
-        </div>
-      </div>
-      <ToastContainer position="top-center" />
-
-      <h2 className="text-sm font-semibold mb-2">New Report</h2>
-
-      {/* Jenis */}
-      <select
-        value={jenis}
-        onChange={(e) => setJenis(e.target.value)}
-        className="w-full border px-3 py-2 rounded-md mb-4 text-sm"
-      >
-        <option value="">Jenis</option>
-        <option value="Luar Gedung">Luar Gedung</option>
-        <option value="Dalam Gedung">Dalam Gedung</option>
-        <option value="Serah Terima">Serah Terima</option>
-        <option value="Kegiatan">Kegiatan</option>
-        <option value="Lain">Lain</option>
-      </select>
-
-      {/* Judul */}
-      <input
-        type="text"
-        placeholder="Judul Laporan"
-        value={judul}
-        onChange={(e) => setJudul(e.target.value)}
-        className="w-full border px-3 py-2 rounded-md mb-4 text-sm"
-      />
-
-      {/* Cuaca */}
-      <input
-        type="text"
-        placeholder="Kondisi Cuaca"
-        value={cuaca}
-        onChange={(e) => setCuaca(e.target.value)}
-        className="w-full border px-3 py-2 rounded-md mb-4 text-sm"
-      />
-
-      {/* Deskripsi */}
-      <textarea
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        placeholder="Deskripsi Laporan"
-        className="w-full border px-3 py-2 rounded-md mb-4 text-sm h-24 resize-none"
-      />
-
-      {/* Gambar */}
-      <label
-        htmlFor="image-upload"
-        className="w-full border border-dashed rounded-md flex flex-col items-center justify-center cursor-pointer text-gray-400 text-sm py-6"
-      >
-        <ImagePlus className={`mb-1 w-6 h-6`} />
-        <span className="text-gray-600 text-sm font-semibold">
-          {images.length === 0 ? 'Masukkan Foto' : 'Tambah Foto'}
-        </span>
-        <input
-          id="image-upload"
-          type="file"
-          accept="image/*"
-          multiple
-          className="hidden"
-          onChange={handleImageUpload}
-        />
-      </label>
-
-      {/* Preview thumbnails */}
-      {images.length > 0 && (
-        <div className="flex flex-wrap gap-2 mt-2">
-          {images.map((src, index) => (
-            <div key={index} className="relative w-20 h-20 border rounded overflow-hidden">
-              <img src={src} alt={`preview-${index}`} className="w-full h-full object-cover" />
-              <button
-                type="button"
-                onClick={() => {
-                  const newImages = images.filter((_, i) => i !== index);
-                  const newImageFiles = imageFiles.filter((_, i) => i !== index);
-                  setImages(newImages);
-                  setImageFiles(newImageFiles);
-                }}
-                className="absolute top-0 right-0 bg-red-600 text-white rounded-bl px-1 text-xs font-bold"
-                title="Remove"
-              >
-                ×
-              </button>
+    <div className="min-h-screen bg-slate-50 px-4 pb-10 pt-6">
+      <div className="mx-auto max-w-2xl">
+        {/* Header */}
+        <div className="mb-6 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900">
+              <Shield className="h-4 w-4 text-white" />
             </div>
-          ))}
-        </div>
-      )}
+            <div className="text-xs font-semibold leading-tight tracking-widest text-slate-900">
+              SECURITY REPORT
+            </div>
+          </div>
 
-      {/* Review Popup */}
-      {showReview && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <div className="bg-white rounded-lg shadow-lg p-6 w-96 max-w-full z-50">
+          <div className="flex gap-2">
+            <button
+              className="rounded-lg border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              onClick={() => navigate('/dashboard')}
+            >
+              Cancel
+            </button>
+            <button
+              className="rounded-lg bg-slate-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-slate-700"
+              onClick={openReview}
+            >
+              Review
+            </button>
+          </div>
+        </div>
+        <ToastContainer position="top-center" />
+
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 className="mb-4 text-lg font-semibold text-slate-900">Laporan Baru</h2>
+
+          <div className="space-y-4">
+            {/* Jenis */}
+            <select value={jenis} onChange={(e) => setJenis(e.target.value)} className={inputClass}>
+              <option value="">Jenis</option>
+              {JENIS_OPTIONS.map((opt) => (
+                <option key={opt} value={opt}>{opt}</option>
+              ))}
+            </select>
+
+            {/* Judul */}
+            <input
+              type="text"
+              placeholder="Judul Laporan"
+              value={judul}
+              onChange={(e) => setJudul(e.target.value)}
+              className={inputClass}
+            />
+
+            {/* Cuaca */}
+            <input
+              type="text"
+              placeholder="Kondisi Cuaca"
+              value={cuaca}
+              onChange={(e) => setCuaca(e.target.value)}
+              className={inputClass}
+            />
+
+            {/* Deskripsi */}
+            <textarea
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Deskripsi Laporan"
+              className={`${inputClass} h-32 resize-none`}
+            />
+
+            {/* Gambar */}
+            <label
+              htmlFor="image-upload"
+              className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-slate-300 bg-slate-50 py-6 text-slate-500 transition hover:bg-slate-100"
+            >
+              <ImagePlus className="h-6 w-6" />
+              <span className="text-sm font-medium text-slate-700">
+                {images.length === 0 ? 'Masukkan Foto' : 'Tambah Foto'}
+              </span>
+              <span className="text-xs text-slate-400">Maks. 5 foto</span>
+              <input
+                id="image-upload"
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={handleImageUpload}
+              />
+            </label>
+
+            {/* Preview thumbnails */}
             {images.length > 0 && (
-              <div className="mb-4 flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2">
                 {images.map((src, index) => (
-                  <img
-                    key={index}
-                    src={src}
-                    alt={`review-${index}`}
-                    className="w-20 h-20 object-cover rounded cursor-pointer"
-                    onClick={() => setModalImage(src)}
-                  />
+                  <div key={index} className="relative h-20 w-20">
+                    <img src={src} alt={`preview-${index}`} className="h-full w-full rounded-lg object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const newImages = images.filter((_, i) => i !== index);
+                        const newImageFiles = imageFiles.filter((_, i) => i !== index);
+                        setImages(newImages);
+                        setImageFiles(newImageFiles);
+                      }}
+                      className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white shadow"
+                      title="Remove"
+                    >
+                      ×
+                    </button>
+                  </div>
                 ))}
               </div>
             )}
-            <div className="mb-2"><strong>Jenis:</strong> {jenis}</div>
-            <div className="mb-2"><strong>Judul:</strong> {judul}</div>
-            <div className="mb-2"><strong>Cuaca:</strong> {cuaca}</div>
-            <div className="mb-4 max-h-96 overflow-y-auto border p-2 rounded text-sm whitespace-pre-wrap">{message}</div>
-
-            <div className="flex justify-end space-x-4">
-              <button
-                className="border border-gray-400 px-4 py-1 rounded text-sm"
-                onClick={closeReview}
-              >
-                Edit
-              </button>
-              <button
-                className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-4 py-1 rounded text-sm"
-                onClick={() => {
-                  closeReview();
-                  handleSubmit();
-                }}
-              >
-                Post
-              </button>
-            </div>
           </div>
         </div>
-      )}
-      {/* Image Modal Popup */}
-      {modalImage && ReactDOM.createPortal(
-        <div
-          className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[1000]"
-          onClick={() => setModalImage(null)}
-        >
-            <img src={modalImage} alt="modal" className="max-w-full max-h-[70vh]" />
-        </div>,
-        document.body
-      )}
-  </div>
+
+        {/* Review Popup */}
+        {showReview && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+            <div className="w-full max-w-md rounded-xl bg-white p-5 shadow-xl">
+              <h2 className="mb-4 text-lg font-semibold text-slate-900">Tinjau Laporan</h2>
+
+              {images.length > 0 && (
+                <div className="mb-4 flex flex-wrap gap-2">
+                  {images.map((src, index) => (
+                    <img
+                      key={index}
+                      src={src}
+                      alt={`review-${index}`}
+                      className="h-16 w-16 cursor-pointer rounded-lg object-cover"
+                      onClick={() => setModalImage(src)}
+                    />
+                  ))}
+                </div>
+              )}
+
+              <dl className="mb-4 space-y-2 text-sm">
+                <div className="flex gap-2"><dt className="w-16 shrink-0 font-medium text-slate-900">Jenis</dt><dd className="text-slate-700">{jenis}</dd></div>
+                <div className="flex gap-2"><dt className="w-16 shrink-0 font-medium text-slate-900">Judul</dt><dd className="text-slate-700">{judul}</dd></div>
+                <div className="flex gap-2"><dt className="w-16 shrink-0 font-medium text-slate-900">Cuaca</dt><dd className="text-slate-700">{cuaca}</dd></div>
+              </dl>
+              <div className="mb-5 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
+                {message}
+              </div>
+
+              <div className="flex justify-end gap-3">
+                <button
+                  className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  onClick={closeReview}
+                >
+                  Edit
+                </button>
+                <button
+                  className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+                  onClick={() => {
+                    closeReview();
+                    handleSubmit();
+                  }}
+                >
+                  Kirim
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Image Modal Popup */}
+        {modalImage && ReactDOM.createPortal(
+          <div
+            className="fixed inset-0 z-[1000] flex items-center justify-center bg-slate-900/90 p-4"
+            onClick={() => setModalImage(null)}
+          >
+            <img src={modalImage} alt="modal" className="max-h-[70vh] max-w-full rounded-lg" />
+          </div>,
+          document.body
+        )}
+      </div>
+    </div>
   );
 };
 
