@@ -81,6 +81,20 @@ const Content = () => {
         onSearch={handleSearch}
       />
 
+      {/* Ringkasan hari ini */}
+      <div className="grid grid-cols-3 gap-4">
+        {[
+          ['Laporan hari ini', laporanHariIni.length],
+          ['Petugas aktif', new Set(laporanHariIni.map((l) => l.nip)).size],
+          ['Cabang', new Set(laporanHariIni.map((l) => l.nama_cabang)).size],
+        ].map(([label, value]) => (
+          <div key={label} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+            <p className="text-xs font-medium text-slate-500">{label}</p>
+            <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{value}</p>
+          </div>
+        ))}
+      </div>
+
       {/* Lazy loading */}
       <Suspense
         fallback={

@@ -3,7 +3,6 @@ import axios from '../utils/axiosInstance';
 import { useNavigate } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { BiShieldAlt } from 'react-icons/bi';
 import { ui } from '../styles/ui';
 
 const Login = ({ onLogin }) => {
@@ -51,9 +50,7 @@ const Login = ({ onLogin }) => {
     <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900">
-            <BiShieldAlt className="text-2xl text-white" />
-          </div>
+          <img src="/telkom-logo.png" alt="Telkom Indonesia" className="h-20" />
           <div className="text-center">
             <p className="text-sm font-semibold tracking-widest text-slate-900">SECURITY REPORT</p>
           </div>
@@ -86,7 +83,7 @@ const Login = ({ onLogin }) => {
             </div>
             <button
               type="submit"
-              className={`${ui.btnPrimary} w-full justify-center py-2.5`}
+              className="w-full rounded-lg bg-[#D62027] py-2.5 text-sm font-medium text-white transition hover:bg-[#B01B21]"
             >
               Log In
             </button>

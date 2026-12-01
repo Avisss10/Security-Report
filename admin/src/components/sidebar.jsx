@@ -9,9 +9,9 @@ import {
 } from 'react-icons/bi';
 
 const navItem = (active) =>
-  `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
+  `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
     active
-      ? 'bg-slate-900 text-white'
+      ? 'bg-red-50 text-[#D62027]'
       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
   }`;
 
@@ -20,10 +20,11 @@ const Sidebar = () => {
   const isDashboard = location.pathname === '/dashboard' || location.pathname === '/';
 
   return (
-    <aside className="flex h-screen w-60 shrink-0 flex-col border-r border-slate-200 bg-white">
-      <div className="flex items-center gap-2 px-5 py-6">
-        <BiShieldAlt className="text-2xl text-slate-900" />
-        <h2 className="text-base font-semibold text-slate-900">Security Report</h2>
+    <aside className="flex h-screen w-64 shrink-0 flex-col border-r border-slate-200/80 bg-white">
+      <div className="flex items-center gap-3 px-6 py-6">
+        <img src="/telkom-logo.png" alt="Telkom Indonesia" className="h-9" />
+        <div className="h-6 w-px bg-slate-200" />
+        <span className="text-sm font-semibold tracking-tight text-slate-900">Security Report</span>
       </div>
 
       <nav className="flex flex-1 flex-col gap-1 px-3">
@@ -46,7 +47,7 @@ const Sidebar = () => {
 
         <Link
           to="/logout"
-          className="mt-auto flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
+          className="mb-4 mt-auto flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-500 transition hover:bg-red-50 hover:text-[#D62027]"
         >
           <BiLogOut className="text-lg" />
           Logout
