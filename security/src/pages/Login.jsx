@@ -2,7 +2,6 @@ import React from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { Shield } from 'lucide-react';
 import { toast } from 'react-toastify';
 import '../styles/toastStyles.css';
 
@@ -48,9 +47,7 @@ const Login = () => {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4">
       <div className="mb-8 flex flex-col items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#D62027]">
-          <Shield className="h-6 w-6 text-white" />
-        </div>
+        <img src="/telkom-logo.png" alt="Telkom Indonesia" className="h-20" />
         <div className="text-sm font-semibold tracking-widest text-slate-900">SECURITY REPORT</div>
       </div>
 

@@ -5,7 +5,12 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        // Inter (SIL OFL 1.1), di-bundle lewat @fontsource-variable/inter
+        sans: ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
+      },
+    },
   },
   plugins: [],
 }
