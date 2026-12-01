@@ -1,10 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;500;600;700&display=swap');
-* {
-    margin: 0;
-    padding: 0;
-    font-family: 'Montserrat', sans-serif;
-}
+@import "tailwindcss";
+
 body {
-    background: #f7f7f7;
-    padding: 20px;
+  @apply bg-slate-50 text-slate-900 antialiased;
 }

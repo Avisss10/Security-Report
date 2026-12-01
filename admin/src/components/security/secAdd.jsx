@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import '../../styles/secAdd.css';
 import axios from '../../utils/axiosInstance';
+import { ui } from '../../styles/ui';
 
 const AddSecurityModal = ({ isOpen, onClose, onAddSecurity }) => {
   const [formData, setFormData] = useState({
@@ -47,72 +47,88 @@ const AddSecurityModal = ({ isOpen, onClose, onAddSecurity }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
-        <div className="modal-header">
-          <h2>Tambah Security</h2>
-          <button className="close-button" onClick={onClose}>×</button>
+    <div className={ui.overlay}>
+      <div className={ui.modal}>
+        <div className={ui.modalHeader}>
+          <h2 className={ui.modalTitle}>Tambah Security</h2>
+          <button className={ui.closeBtn} onClick={onClose}>×</button>
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="nip">NIP:</label>
-            <input
-              type="number"
-              name="nip"
-              value={formData.nip}
-              onChange={handleChange}
-              required
-            />
+          <div className={ui.modalBody}>
+            <div>
+              <label htmlFor="nip" className={ui.label}>NIP</label>
+              <input
+                id="nip"
+                type="number"
+                name="nip"
+                value={formData.nip}
+                onChange={handleChange}
+                className={ui.input}
+                required
+              />
+            </div>
+
+            <div>
+              <label htmlFor="nama_user" className={ui.label}>Nama</label>
+              <input
+                id="nama_user"
+                type="text"
+                name="nama_user"
+                value={formData.nama_user}
+                onChange={handleChange}
+                className={ui.input}
+                required
+              />
+            </div>
+
+            <div>
+              <label htmlFor="password" className={ui.label}>Password</label>
+              <input
+                id="password"
+                type="password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                className={ui.input}
+                required
+              />
+            </div>
+
+            <div>
+              <label htmlFor="id_cabang" className={ui.label}>Cabang</label>
+              <select
+                id="id_cabang"
+                name="id_cabang"
+                value={formData.id_cabang}
+                onChange={handleChange}
+                className={ui.input}
+                required
+              >
+                <option value="">Pilih Cabang</option>
+                {cabangOptions.map((opt) => (
+                  <option key={opt.id_cabang} value={opt.id_cabang}>
+                    {opt.nama_cabang}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className={ui.label}>Level</label>
+              <input
+                type="text"
+                value="Security"
+                readOnly
+                disabled
+                className={`${ui.input} bg-slate-50 text-slate-500`}
+              />
+            </div>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="nama_user">Nama:</label>
-            <input
-              type="text"
-              name="nama_user"
-              value={formData.nama_user}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="password">Password:</label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="id_cabang">Cabang:</label>
-            <select
-              name="id_cabang"
-              value={formData.id_cabang}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Pilih Cabang</option>
-              {cabangOptions.map((opt) => (
-                <option key={opt.id_cabang} value={opt.id_cabang}>
-                  {opt.nama_cabang}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="form-group">
-            <label>Level:</label>
-            <input type="text" value="Security" readOnly disabled />
-          </div>
-
-          <div className="modal-actions">
-            <button type="button" className="cancel-btn" onClick={onClose}>Batal</button>
-            <button type="submit" className="submit-btn">Tambah</button>
+          <div className={ui.modalFooter}>
+            <button type="button" className={ui.btnSecondary} onClick={onClose}>Batal</button>
+            <button type="submit" className={ui.btnPrimary}>Tambah</button>
           </div>
         </form>
       </div>

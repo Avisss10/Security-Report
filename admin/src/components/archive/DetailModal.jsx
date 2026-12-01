@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
 import ConfirmModal from '../delConfirm.jsx';
-import '../../styles/detailModal.css';
 import profileImage from '../../img/profile.jpeg';
+import { ui, jenisColor, cuacaColor } from '../../styles/ui';
+
+const neutralBadge = 'bg-slate-100 text-slate-600';
+
+const Field = ({ label, children }) => (
+  <div className="space-y-1">
+    <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
+    <div className="text-sm text-slate-900">{children}</div>
+  </div>
+);
 
 const DetailModal = ({ isOpen, laporan, onClose, onDelete }) => {
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
@@ -27,108 +36,86 @@ const DetailModal = ({ isOpen, laporan, onClose, onDelete }) => {
   const handleDelete = () => setIsConfirmOpen(true);
   const handleCancel = () => setIsConfirmOpen(false);
   const handleConfirm = () => {
-    onDelete && onDelete({
-      id_laporan: laporan.id_laporan,
-      id_cabang: laporan.id_cabang,
-      id_user: laporan.id_user
-    });
+    onDelete && onDelete(laporan.id_laporan);
     setIsConfirmOpen(false);
     onClose();
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <h2>Detail Laporan</h2>
-          <button className="close-btn" onClick={onClose}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <div className={ui.overlay} onClick={onClose}>
+      <div className={`${ui.modal} max-w-2xl`} onClick={(e) => e.stopPropagation()}>
+        <div className={ui.modalHeader}>
+          <h2 className={ui.modalTitle}>Detail Laporan</h2>
+          <button className={ui.closeBtn} onClick={onClose} aria-label="Tutup">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
             </svg>
           </button>
         </div>
 
-        <div className="modal-body">
+        <div className="max-h-[70vh] space-y-6 overflow-y-auto p-6">
           {/* User Info */}
-          <div className="user-section">
-            <div className="user-info">
-              <img src={profileImage} alt="Profile" className="user-avatar" />
-              <div className="user-details">
-                <h3>{laporan.nama_user}</h3>
-                <p className="user-meta">NIP: {laporan.nip}</p>
-                <p className="user-meta">Cabang: {laporan.nama_cabang}</p>
-              </div>
+          <div className="flex items-center gap-4">
+            <img src={profileImage} alt="Profile" className="h-14 w-14 rounded-full object-cover" />
+            <div>
+              <h3 className="text-base font-semibold text-slate-900">{laporan.nama_user}</h3>
+              <p className="text-sm text-slate-500">NIP: {laporan.nip}</p>
+              <p className="text-sm text-slate-500">Cabang: {laporan.nama_cabang}</p>
             </div>
           </div>
 
           {/* Report Details */}
-          <div className="report-section">
-            <div className="detail-grid">
-              <div className="detail-item">
-                <label>ID Laporan</label>
-                <span>{laporan.id_laporan}</span>
-              </div>
-              <div className="detail-item">
-                <label>Jenis Laporan</label>
-                <span className={`jenis-badge ${laporan.jenis_laporan?.toLowerCase()}`}>
-                  {laporan.jenis_laporan}
-                </span>
-              </div>
-              <div className="detail-item">
-                <label>Judul</label>
-                <span>{laporan.judul_laporan}</span>
-              </div>
-              <div className="detail-item">
-                <label>Cuaca</label>
-                <span className={`cuaca-badge ${laporan.kondisi_cuaca?.toLowerCase()}`}>
-                  {laporan.kondisi_cuaca}
-                </span>
-              </div>
-              <div className="detail-item">
-                <label>Tanggal</label>
-                <span>{formatTanggal(laporan.tanggal_laporan)}</span>
-              </div>
-              <div className="detail-item">
-                <label>Waktu</label>
-                <span>{formatJam(laporan.waktu_laporan)}</span>
-              </div>
-            </div>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-lg bg-slate-50 p-4">
+            <Field label="ID Laporan">{laporan.id_laporan}</Field>
+            <Field label="Jenis Laporan">
+              <span className={`${ui.badge} ${jenisColor[laporan.jenis_laporan?.toLowerCase()] || neutralBadge}`}>
+                {laporan.jenis_laporan}
+              </span>
+            </Field>
+            <Field label="Judul">{laporan.judul_laporan}</Field>
+            <Field label="Cuaca">
+              <span className={`${ui.badge} ${cuacaColor[laporan.kondisi_cuaca?.toLowerCase()] || neutralBadge}`}>
+                {laporan.kondisi_cuaca}
+              </span>
+            </Field>
+            <Field label="Tanggal">{formatTanggal(laporan.tanggal_laporan)}</Field>
+            <Field label="Waktu">{formatJam(laporan.waktu_laporan)}</Field>
           </div>
 
           {/* Description */}
-          <div className="description-section">
-            <label>Deskripsi</label>
-          <div className="description-content">
+          <div className="space-y-1">
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Deskripsi</p>
+            <div className="whitespace-pre-line rounded-lg border border-slate-200 p-4 text-sm leading-relaxed text-slate-700">
               {laporan.deskripsi_laporan || 'Tidak ada deskripsi'}
             </div>
           </div>
 
           {/* Photos */}
           {laporan.foto_list && laporan.foto_list.length > 0 && (
-            <div className="photos-section">
-              <label>Foto Laporan ({laporan.foto_list.length})</label>
-              <div className="photos-grid">
+            <div className="space-y-2">
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                Foto Laporan ({laporan.foto_list.length})
+              </p>
+              <div className="grid grid-cols-3 gap-3">
                 {laporan.foto_list.map((foto, index) => (
-                  <div key={index} className="photo-item">
-                    <img
-                      src={`http://localhost:5000/uploads/${foto}`}
-                      alt={`Foto ${index + 1}`}
-                      onClick={() => window.open(`http://localhost:5000/uploads/${foto}`, '_blank')}
-                    />
-                  </div>
+                  <img
+                    key={index}
+                    src={`http://localhost:5000/uploads/${foto}`}
+                    alt={`Foto ${index + 1}`}
+                    onClick={() => window.open(`http://localhost:5000/uploads/${foto}`, '_blank')}
+                    className="h-24 w-full cursor-pointer rounded-lg object-cover transition hover:opacity-90"
+                  />
                 ))}
               </div>
             </div>
           )}
         </div>
 
-        <div className="modal-footer">
-          <button
-            className="delete-modal-btn"
-            onClick={handleDelete}>
+        <div className={ui.modalFooter}>
+          <button className={ui.btnDanger} onClick={handleDelete}>
             Delete
           </button>
-          <button className="close-modal-btn" onClick={onClose}>
+          <button className={ui.btnSecondary} onClick={onClose}>
             Tutup
           </button>
         </div>
@@ -140,12 +127,11 @@ const DetailModal = ({ isOpen, laporan, onClose, onDelete }) => {
           message={
             <>
               Yakin ingin menghapus laporan ini?<br />
-              <span style={{fontSize:12, color:'#666'}}>
-                ID Laporan: <b>{laporan.id_laporan}</b><br />
+              <span className="text-xs text-slate-500">
+                ID Laporan: <b>{laporan.id_laporan}</b>
               </span>
             </>
           }
-          customDeleteBtn // custom prop untuk styling
         />
       </div>
     </div>

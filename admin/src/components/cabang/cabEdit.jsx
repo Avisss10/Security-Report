@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import '../../styles/cabEdit.css';
+import { ui } from '../../styles/ui';
 
 const EditCabangModal = ({ isOpen, onClose, cabangData, onUpdateCabang }) => {
   const [formData, setFormData] = useState({
@@ -42,43 +42,47 @@ const EditCabangModal = ({ isOpen, onClose, cabangData, onUpdateCabang }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
-        <div className="modal-header">
-          <h2>Edit Cabang</h2>
-          <button className="close-button" onClick={onClose}>×</button>
+    <div className={ui.overlay}>
+      <div className={ui.modal}>
+        <div className={ui.modalHeader}>
+          <h2 className={ui.modalTitle}>Edit Cabang</h2>
+          <button className={ui.closeBtn} onClick={onClose}>×</button>
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="namaCabang">Nama Cabang:</label>
-            <input
-              type="text"
-              id="namaCabang"
-              name="namaCabang"
-              value={formData.namaCabang}
-              onChange={handleChange}
-              required
-              placeholder="Contoh: Jakarta Timur"
-            />
+          <div className={ui.modalBody}>
+            <div>
+              <label htmlFor="namaCabang" className={ui.label}>Nama Cabang</label>
+              <input
+                type="text"
+                id="namaCabang"
+                name="namaCabang"
+                value={formData.namaCabang}
+                onChange={handleChange}
+                required
+                placeholder="Contoh: Jakarta Timur"
+                className={ui.input}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="alamatCabang" className={ui.label}>Alamat Cabang</label>
+              <textarea
+                id="alamatCabang"
+                name="alamatCabang"
+                value={formData.alamatCabang}
+                onChange={handleChange}
+                required
+                rows="3"
+                placeholder="Contoh: Jl. Panti, no 57 Jakarta Timur"
+                className={ui.input}
+              ></textarea>
+            </div>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="alamatCabang">Alamat Cabang:</label>
-            <textarea
-              id="alamatCabang"
-              name="alamatCabang"
-              value={formData.alamatCabang}
-              onChange={handleChange}
-              required
-              rows="3"
-              placeholder="Contoh: Jl. Panti, no 57 Jakarta Timur"
-            ></textarea>
-          </div>
-
-          <div className="modal-actions">
-            <button type="button" className="cancel-btn" onClick={onClose}>Cancel</button>
-            <button type="submit" className="submit-btn">Update Cabang</button>
+          <div className={ui.modalFooter}>
+            <button type="button" className={ui.btnSecondary} onClick={onClose}>Cancel</button>
+            <button type="submit" className={ui.btnPrimary}>Update Cabang</button>
           </div>
         </form>
       </div>

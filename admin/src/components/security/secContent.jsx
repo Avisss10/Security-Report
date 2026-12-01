@@ -1,6 +1,6 @@
 import React, { useState, useEffect, forwardRef, useImperativeHandle } from 'react';
 import { BiPencil, BiTrash } from 'react-icons/bi';
-import '../../styles/secContent.css';
+import { ui } from '../../styles/ui';
 import EditSecurityModal from './secEdit';
 import DelConfirm from '../delConfirm';
 import axios from '../../utils/axiosInstance';
@@ -22,7 +22,6 @@ const SecContent = forwardRef((props, ref) => {
         id: user.id_user,
         nip: user.nip,
         name: user.nama_user,
-        password: user.password,
         cabang: user.nama_cabang,
         level: user.nama_level,
         id_cabang: user.id_cabang,
@@ -117,44 +116,44 @@ const SecContent = forwardRef((props, ref) => {
 
   return (
     <>
-      <div className="sec-content">
-        <div className="security-table-container">
-          <table className="security-table">
-            <thead>
+      <div className={ui.card}>
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-slate-200">
+            <thead className="bg-slate-50">
               <tr>
-                <th>ID</th>
-                <th>NIP</th>
-                <th>Name</th>
-                <th>Password</th>
-                <th>Cabang</th>
-                <th>Level</th>
-                <th>Action</th>
+                <th className={ui.th}>ID</th>
+                <th className={ui.th}>NIP</th>
+                <th className={ui.th}>Name</th>
+                <th className={ui.th}>Cabang</th>
+                <th className={ui.th}>Level</th>
+                <th className={ui.th}>Action</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-100 bg-white">
               {securityAccounts.map((account) => (
-                <tr key={account.id}>
-                  <td>{account.id}</td>
-                  <td>{account.nip}</td>
-                  <td>{account.name}</td>
-                  <td>{account.password}</td>
-                  <td>{account.cabang}</td>
-                  <td>{account.level}</td>
-                  <td className="btn-group">
-                    <button
-                      className="edit-btn"
-                      onClick={() => handleOpenEditModal(account)}
-                    >
-                      <BiPencil className="edit-icon" />
-                      Edit
-                    </button>
-                    <button
-                      className="delete-btn"
-                      onClick={() => handleOpenDeleteModal(account)}
-                    >
-                      <BiTrash className="delete-icon" />
-                      Delete
-                    </button>
+                <tr key={account.id} className="hover:bg-slate-50">
+                  <td className={ui.td}>{account.id}</td>
+                  <td className={ui.td}>{account.nip}</td>
+                  <td className={`${ui.td} font-medium text-slate-900`}>{account.name}</td>
+                  <td className={ui.td}>{account.cabang}</td>
+                  <td className={ui.td}>{account.level}</td>
+                  <td className={ui.td}>
+                    <div className="flex gap-1">
+                      <button
+                        className={ui.btnGhost}
+                        onClick={() => handleOpenEditModal(account)}
+                      >
+                        <BiPencil />
+                        Edit
+                      </button>
+                      <button
+                        className={ui.btnGhostDanger}
+                        onClick={() => handleOpenDeleteModal(account)}
+                      >
+                        <BiTrash />
+                        Delete
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

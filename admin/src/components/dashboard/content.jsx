@@ -1,11 +1,10 @@
 import React, { useEffect, useState, Suspense, lazy } from 'react';
 import axios from '../../utils/axiosInstance';
 import ContentHeader from './contentHeader';
-import Post from './post';
-import '../../styles/content.css';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-const ContentList = lazy(() => import('./ContentList'));
+import { ui } from '../../styles/ui';
+const ContentList = lazy(() => import('./contentList'));
 
 const Content = () => {
   const [laporanHariIni, setLaporanHariIni] = useState([]);
@@ -72,8 +71,8 @@ const Content = () => {
     }
   };
 
-return (
-    <div className="content">
+  return (
+    <div className="space-y-6">
       {/* Header selalu tampil */}
       <ContentHeader
         cabangOptions={cabangOptions}
@@ -85,8 +84,8 @@ return (
       {/* Lazy loading */}
       <Suspense
         fallback={
-          <div className="table-loading">
-            <div className="loading-spinner"></div>
+          <div className={ui.loadingWrap}>
+            <div className={ui.spinner}></div>
           </div>
         }
       >
