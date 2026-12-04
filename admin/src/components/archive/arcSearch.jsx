@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import '../../styles/search.css';
 import axios from '../../utils/axiosInstance';
+import { ui } from '../../styles/ui';
 
 const ArchiveSearch = ({ onSearch, filter: propFilter }) => {
   const [filter, setFilter] = useState({
@@ -86,12 +86,14 @@ const ArchiveSearch = ({ onSearch, filter: propFilter }) => {
     onSearch({});
   };
 
+  const selectClass = ui.input;
+
   return (
-    <div className='post'>
-      <form className="search-row" onSubmit={handleSubmit}>
-        <div className="input-group">
-          <label htmlFor="jenis">Jenis Laporan:</label>
-          <select name="jenis" value={filter.jenis} onChange={handleChange}>
+    <div className={ui.card}>
+      <form className="grid grid-cols-1 items-end gap-4 p-5 md:grid-cols-[1fr_1fr_1fr_auto]" onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="jenis" className={ui.label}>Jenis Laporan</label>
+          <select id="jenis" name="jenis" value={filter.jenis} onChange={handleChange} className={selectClass}>
             <option value="">Semua Jenis</option>
             {jenisList.map((jenis, index) => (
               <option key={index} value={jenis}>{jenis}</option>
@@ -99,9 +101,9 @@ const ArchiveSearch = ({ onSearch, filter: propFilter }) => {
           </select>
         </div>
 
-        <div className="input-group">
-          <label htmlFor="id_cabang">Cabang:</label>
-          <select name="id_cabang" value={filter.id_cabang} onChange={handleChange}>
+        <div>
+          <label htmlFor="id_cabang" className={ui.label}>Cabang</label>
+          <select id="id_cabang" name="id_cabang" value={filter.id_cabang} onChange={handleChange} className={selectClass}>
             <option value="">Semua Cabang</option>
             {cabangList.map((cabang) => (
               <option key={cabang.id_cabang} value={cabang.id_cabang}>
@@ -111,12 +113,14 @@ const ArchiveSearch = ({ onSearch, filter: propFilter }) => {
           </select>
         </div>
 
-        <div className="input-group">
-          <label htmlFor="date_range">Rentang:</label>
+        <div>
+          <label htmlFor="date_range" className={ui.label}>Rentang</label>
           <select
+            id="date_range"
             name="date_range"
             value={filter.date_range}
             onChange={handleChange}
+            className={selectClass}
           >
             <option value="">Pilih Rentang</option>
             <option value="today">Hari ini</option>
@@ -124,15 +128,14 @@ const ArchiveSearch = ({ onSearch, filter: propFilter }) => {
           </select>
         </div>
 
-        {/* Tombol di luar input-group */}
-        <div className="button-group">
-          <button type="submit" className="btn-search">Cari</button>
-          <button type="button" className="btn-reset" onClick={handleReset}>Reset</button>
+        <div className="flex gap-2">
+          <button type="submit" className={ui.btnPrimary}>Cari</button>
+          <button type="button" className={ui.btnSecondary} onClick={handleReset}>Reset</button>
         </div>
       </form>
 
-      <div className="search-tips">
-        <p>📊 Pilih rentang "Hari ini" untuk laporan terbaru atau "7 Hari Kebelakang" untuk laporan minggu ini.</p>
+      <div className="border-t border-slate-100 bg-slate-50 px-5 py-3 text-xs text-slate-500">
+        <p>Pilih rentang "Hari ini" untuk laporan terbaru atau "7 Hari Kebelakang" untuk laporan minggu ini.</p>
       </div>
     </div>
   );

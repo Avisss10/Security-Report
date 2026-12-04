@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { User, MapPin, LogOut, BadgeCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ConLogout from './ConLogout';
+import { cabangTheme } from '../utils/cabangTheme';
 
 const ProfileHeader = () => {
   const navigate = useNavigate();
@@ -13,25 +14,7 @@ const ProfileHeader = () => {
     location: localStorage.getItem('nama_cabang') || '-',
   };
 
-  // Fungsi normalisasi nama cabang
-  const normalize = (str) => (str || '').toLowerCase().replace(/\s+/g, ' ').trim();
-
-  // Fungsi untuk mapping warna cabang ke gradient (dengan partial match)
-  const getCabangGradient = (cabang) => {
-    const merah = ['Witel', 'STO Tanjung Priok'];
-    const hijau = ['STO Mangga Besar', 'Pademangan', 'Mangga Dua'];
-    const ungu = ['STO Cilincing', 'STO Marunda', 'Gudang Marunda'];
-    const biru = ['STO Sunter', 'STO Kelapa Gading', 'Yanum Kelapa Gading'];
-    const hitam = ['STO Kota', 'STO Muara Karang'];
-
-    const norm = normalize(cabang);
-    if (merah.map(normalize).some(n => norm.includes(n))) return 'from-red-600 to-red-400';
-    if (hijau.map(normalize).some(n => norm.includes(n))) return 'from-green-600 to-green-400';
-    if (ungu.map(normalize).some(n => norm.includes(n))) return 'from-purple-600 to-purple-400';
-    if (biru.map(normalize).some(n => norm.includes(n))) return 'from-blue-600 to-blue-400';
-    if (hitam.map(normalize).some(n => norm.includes(n))) return 'from-gray-800 to-gray-600';
-    return 'from-slate-400 to-slate-200'; // default
-  };
+  const theme = cabangTheme(userInfo.location);
 
   const handleLogoutClick = () => {
     setLogoutModalOpen(true);
@@ -47,63 +30,48 @@ const ProfileHeader = () => {
     navigate('/login');
   };
 
+  const infoItems = [
+    { label: 'Nama', value: userInfo.name, Icon: User },
+    { label: 'NIP', value: userInfo.nip, Icon: BadgeCheck },
+    { label: 'Cabang', value: userInfo.location, Icon: MapPin },
+  ];
+
   return (
-    <div className="bg-white rounded-lg shadow-sm overflow-hidden relative">
-      {/* Cover Background */}
-      <div className={`h-24 bg-gradient-to-r ${getCabangGradient(userInfo.location)}`}></div>
+    <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      {/* Cover: warna sesuai cabang */}
+      <div className={`h-24 ${theme.solid}`}></div>
 
       {/* Logout Button */}
       <button
         onClick={handleLogoutClick}
-        className="absolute top-4 right-4 text-white hover:text-gray-100 flex items-center gap-1 text-sm"
+        className="absolute right-4 top-4 flex items-center gap-1 rounded-md bg-white/20 px-2.5 py-1 text-sm font-medium text-white backdrop-blur hover:bg-white/30"
       >
-        <LogOut className="w-4 h-4" />
+        <LogOut className="h-4 w-4" />
         Logout
       </button>
 
       {/* Profile Content */}
       <div className="px-6 pb-6">
-        {/* Avatar di Tengah */}
-        <div className="flex justify-center -mt-12 mb-4">
-          <div className="w-24 h-24 bg-white rounded-full border-4 border-white shadow-lg flex items-center justify-center">
-            <User className="w-12 h-12 text-gray-400" />
+        {/* Avatar */}
+        <div className="-mt-12 mb-5 flex justify-center">
+          <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-white bg-slate-100 shadow">
+            <User className="h-12 w-12 text-slate-400" />
           </div>
         </div>
 
-        {/* Info Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {/* Nama */}
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-              <User className="w-5 h-5 text-gray-600" />
+        {/* Info */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {infoItems.map(({ label, value, Icon }) => (
+            <div key={label} className="flex items-center gap-3 rounded-lg bg-slate-50 p-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white">
+                <Icon className="h-4 w-4 text-slate-600" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs uppercase tracking-wide text-slate-500">{label}</p>
+                <p className="truncate text-sm font-medium text-slate-900">{value}</p>
+              </div>
             </div>
-            <div>
-              <p className="text-xs text-gray-500 uppercase tracking-wide">Nama</p>
-              <p className="text-sm font-medium text-gray-900">{userInfo.name}</p>
-            </div>
-          </div>
-
-          {/* NIP */}
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-              <BadgeCheck className="w-5 h-5 text-gray-600" />
-            </div>
-            <div>
-              <p className="text-xs text-gray-500 uppercase tracking-wide">NIP</p>
-              <p className="text-sm font-medium text-gray-900">{userInfo.nip}</p>
-            </div>
-          </div>
-
-          {/* Cabang */}
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-              <MapPin className="w-5 h-5 text-gray-600" />
-            </div>
-            <div>
-              <p className="text-xs text-gray-500 uppercase tracking-wide">Cabang</p>
-              <p className="text-sm font-medium text-gray-900">{userInfo.location}</p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 

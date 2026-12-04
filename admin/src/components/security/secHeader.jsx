@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BiPlus } from 'react-icons/bi';
 import AddSecurityModal from './secAdd';
+import { ui } from '../../styles/ui';
 
 const SecHeader = ({ onAddSecurity }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -9,14 +10,15 @@ const SecHeader = ({ onAddSecurity }) => {
   const closeModal = () => setIsModalOpen(false);
 
   return (
-    <div className="content--header">
-      <h2 className="header--title">Security</h2>
-      <div className="header--activity">
-        <button className="add-security-btn" onClick={openModal}>
-          <BiPlus className="icon" />
-          Tambah Security
-        </button>
+    <div className={ui.pageHeader}>
+      <div>
+        <h2 className={ui.pageTitle}>Security</h2>
+        <p className="mt-1 text-sm text-slate-500">Kelola akun petugas security</p>
       </div>
+      <button className={ui.btnPrimary} onClick={openModal}>
+        <BiPlus className="text-lg" />
+        Tambah Security
+      </button>
 
       <AddSecurityModal
         isOpen={isModalOpen}

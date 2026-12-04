@@ -6,7 +6,34 @@ import Security from './components/security/security';
 import Cabang from './components/cabang/cabang';
 import Login from './components/login';
 import Archive from './components/archive/Archive';
-import './App.css';
+import Profile from './components/profile/profile';
+import KelolaAdmin from './components/admin/kelolaAdmin';
+
+// Komponen layout dashboard dengan sidebar (di luar App agar tidak di-mount ulang tiap render)
+const DashboardLayout = ({ children, onLogout }) => (
+  <div className="flex h-screen bg-slate-50">
+    <Sidebar onLogout={onLogout} />
+    <main className="flex-1 overflow-y-auto p-8">{children}</main>
+  </div>
+);
+
+// Route yang hanya bisa diakses jika login
+const ProtectedRoute = ({ element }) => {
+  const user = localStorage.getItem('user');
+  return user ? element : <Navigate to="/login" />;
+};
+
+// Komponen logout yang langsung men-trigger logout
+const Logout = ({ onLogout }) => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    onLogout();
+    navigate('/login');
+  }, []);
+
+  return null;
+};
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
@@ -31,32 +58,6 @@ const App = () => {
     setIsAuthenticated(false);
   };
 
-  // Komponen layout dashboard dengan sidebar
-  const DashboardLayout = ({ children }) => (
-    <div className="dashboard">
-      <Sidebar onLogout={handleLogout} />
-      <div className="dashboard--content">{children}</div>
-    </div>
-  );
-
-  // Route yang hanya bisa diakses jika login
-  const ProtectedRoute = ({ element }) => {
-    const user = localStorage.getItem('user');
-    return user ? element : <Navigate to="/login" />;
-  };
-
-  // Komponen logout yang langsung men-trigger logout
-  const Logout = () => {
-    const navigate = useNavigate();
-
-    useEffect(() => {
-      handleLogout();
-      navigate('/login');
-    }, []);
-
-    return null;
-  };
-
   return (
     <Router>
       <Routes>
@@ -79,7 +80,7 @@ const App = () => {
         <Route
           path="/dashboard"
           element={
-            <ProtectedRoute element={<DashboardLayout><Content /></DashboardLayout>} />
+            <ProtectedRoute element={<DashboardLayout onLogout={handleLogout}><Content /></DashboardLayout>} />
           }
         />
 
@@ -87,7 +88,7 @@ const App = () => {
         <Route
           path="/security"
           element={
-            <ProtectedRoute element={<DashboardLayout><Security /></DashboardLayout>} />
+            <ProtectedRoute element={<DashboardLayout onLogout={handleLogout}><Security /></DashboardLayout>} />
           }
         />
 
@@ -95,7 +96,7 @@ const App = () => {
         <Route
           path="/cabang"
           element={
-            <ProtectedRoute element={<DashboardLayout><Cabang /></DashboardLayout>} />
+            <ProtectedRoute element={<DashboardLayout onLogout={handleLogout}><Cabang /></DashboardLayout>} />
           }
         />
 
@@ -103,12 +104,28 @@ const App = () => {
         <Route
           path="/archive"
           element={
-            <ProtectedRoute element={<DashboardLayout><Archive /></DashboardLayout>} />
+            <ProtectedRoute element={<DashboardLayout onLogout={handleLogout}><Archive /></DashboardLayout>} />
+          }
+        />
+
+        {/* Kelola Admin */}
+        <Route
+          path="/kelola-admin"
+          element={
+            <ProtectedRoute element={<DashboardLayout onLogout={handleLogout}><KelolaAdmin /></DashboardLayout>} />
+          }
+        />
+
+        {/* Profile Admin */}
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute element={<DashboardLayout onLogout={handleLogout}><Profile /></DashboardLayout>} />
           }
         />
 
         {/* Logout */}
-        <Route path="/logout" element={<Logout />} />
+        <Route path="/logout" element={<Logout onLogout={handleLogout} />} />
           
         {/* Catch all route → redirect ke login */}
         <Route path="*" element={<Navigate to="/login" />} />

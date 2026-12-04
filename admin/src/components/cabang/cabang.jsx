@@ -1,7 +1,7 @@
-import React, {Suspense, lazy, useRef} from 'react'
-import CabHeader from './cabHeader'
-import "../../styles/cabHeader.css"
-const CabContent = lazy(() => import('./cabContent'))
+import React, { Suspense, lazy, useRef } from 'react';
+import CabHeader from './cabHeader';
+import { ui } from '../../styles/ui';
+const CabContent = lazy(() => import('./cabContent'));
 
 const cabang = () => {
   const cabContentRef = useRef();
@@ -12,18 +12,18 @@ const cabang = () => {
   };
 
   return (
-    <div className='content'>
-      <CabHeader onAddCabang={handleAddCabang}/>
-      <Suspense 
+    <div className="space-y-6">
+      <CabHeader onAddCabang={handleAddCabang} />
+      <Suspense
         fallback={
-          <div className="table-loading">
-            <div className="loading-spinner"></div>
+          <div className={ui.loadingWrap}>
+            <div className={ui.spinner}></div>
           </div>
         }>
         <CabContent ref={cabContentRef} />
       </Suspense>
     </div>
-  )
-}
+  );
+};
 
-export default cabang
+export default cabang;

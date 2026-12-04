@@ -1,5 +1,6 @@
-import { findUserByNip } from '../models/userModel.js';
+import { findUserByNip, setPasswordHash } from '../models/userModel.js';
 import jwt from 'jsonwebtoken';
+import { hashPassword, verifyPassword, isHashed } from '../utils/password.js';
 
 export const login = async (req, res) => {
   const { nip, password } = req.body;
@@ -11,10 +12,15 @@ export const login = async (req, res) => {
       return res.status(404).json({ message: 'NIP tidak ditemukan' });
     }
 
-    if (user.password !== password) {
+    if (!(await verifyPassword(password, user.password))) {
       return res.status(401).json({ message: 'Password salah' });
     }
-    
+
+    // Akun lama masih plaintext: simpan ulang sebagai hash setelah login berhasil
+    if (!isHashed(user.password)) {
+      await setPasswordHash(user.id_user, await hashPassword(password));
+    }
+
     // Tentukan expire berdasarkan id_level
     let expiresIn = '1d'; // default admin
     if (user.id_level === 2) { // 2 = security

@@ -2,7 +2,6 @@ import React from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { Shield } from 'lucide-react';
 import { toast } from 'react-toastify';
 import '../styles/toastStyles.css';
 
@@ -42,45 +41,46 @@ const Login = () => {
     }
   };
 
+  const inputClass =
+    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#D62027] focus:outline-none focus:ring-2 focus:ring-[#D62027]/20';
+
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center bg-white px-4">
-      <div className="flex flex-col items-center justify-center mb-8">
-        <div className="flex items-center justify-center space-x-3">
-          <div className="w-14 h-14 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
-            <Shield className="w-7 h-7 text-white" />
-          </div>
-          <div className="leading-tight">
-            <div className="text-lg font-bold text-purple-600">SECURITY</div>
-            <div className="text-lg font-bold text-purple-500">REPORT</div>
-          </div>
-        </div>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4">
+      <div className="mb-8 flex flex-col items-center gap-3">
+        <img src="/telkom-logo.png" alt="Telkom Indonesia" className="h-20" />
+        <div className="text-sm font-semibold tracking-widest text-slate-900">SECURITY REPORT</div>
       </div>
 
-      {/* Card Login */}
-      <div className="bg-violet-50 w-full max-w-xs rounded-xl p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Login</h2>
+      <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="mb-5 text-lg font-semibold text-slate-900">Login Petugas</h2>
         <form onSubmit={handleLogin} className="space-y-4">
-          {error && <div className="text-red-500 text-sm">{error}</div>}
+          {error && <div className="text-sm text-red-600">{error}</div>}
 
-          <input
-            type="text"
-            placeholder="NIP"
-            value={nip}
-            onChange={(e) => setNip(e.target.value)}
-            className="w-full px-4 py-2 rounded-md bg-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
-            required
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-2 rounded-md bg-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
-            required
-          />
+          <div>
+            <label htmlFor="nip" className="mb-1 block text-sm font-medium text-slate-700">NIP</label>
+            <input
+              id="nip"
+              type="text"
+              value={nip}
+              onChange={(e) => setNip(e.target.value)}
+              className={inputClass}
+              required
+            />
+          </div>
+          <div>
+            <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">Password</label>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={inputClass}
+              required
+            />
+          </div>
           <button
             type="submit"
-            className="w-full bg-violet-600 text-white font-semibold py-2 rounded-md hover:bg-violet-700 transition duration-200 text-sm"
+            className="w-full rounded-lg bg-[#D62027] py-2.5 text-sm font-semibold text-white transition hover:bg-[#B01B21]"
           >
             Login
           </button>

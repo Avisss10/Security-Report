@@ -1,14 +1,16 @@
 import pool from '../config/db.js';
 import fs from 'fs/promises';
+import { getScope, scopeSql } from '../utils/scope.js';
 
 // ==============================
 // 📅 GET LAPORAN HARI INI (Today)
 // ==============================
 export const getTodayLaporan = async (req, res) => {
   try {
+    const scope = scopeSql(await getScope(req));
     const [results] = await pool.query(`
-      SELECT 
-        l.id_laporan, l.jenis_laporan, l.judul_laporan, l.kondisi_cuaca, 
+      SELECT
+        l.id_laporan, l.jenis_laporan, l.judul_laporan, l.kondisi_cuaca,
         l.deskripsi_laporan, l.tanggal_laporan, l.waktu_laporan, l.hari_laporan,
         u.nama_user, u.nip,
         c.nama_cabang,
@@ -17,10 +19,10 @@ export const getTodayLaporan = async (req, res) => {
       JOIN user u ON l.id_user = u.id_user
       JOIN cabang c ON l.id_cabang = c.id_cabang
       LEFT JOIN foto_laporan f ON l.id_laporan = f.id_laporan
-      WHERE l.tanggal_laporan = CURDATE()
+      WHERE l.tanggal_laporan = CURDATE()${scope.sql}
       GROUP BY l.id_laporan
       ORDER BY l.id_laporan DESC
-    `);
+    `, scope.params);
 
     const formatted = results.map(item => ({
       ...item,
@@ -72,6 +74,7 @@ export const createLaporan = async (req, res) => {
 // ==============================
 export const getAllLaporan = async (req, res) => {
   try {
+    const scope = scopeSql(await getScope(req));
     const [results] = await pool.query(`
       SELECT l.*, u.nama_user, u.nip, c.nama_cabang,
              GROUP_CONCAT(f.foto_path) AS foto_paths
@@ -79,9 +82,10 @@ export const getAllLaporan = async (req, res) => {
       JOIN user u ON l.id_user = u.id_user
       JOIN cabang c ON u.id_cabang = c.id_cabang
       LEFT JOIN foto_laporan f ON l.id_laporan = f.id_laporan
+      WHERE 1=1${scope.sql}
       GROUP BY l.id_laporan
       ORDER BY l.tanggal_laporan DESC
-    `);
+    `, scope.params);
 
     results.forEach(row => {
       row.foto_paths = row.foto_paths ? row.foto_paths.split(',') : [];
@@ -131,15 +135,17 @@ export const getDashboardLaporan = async (req, res) => {
 export const getLaporanById = async (req, res) => {
   const { id } = req.params;
   try {
+    const scope = scopeSql(await getScope(req));
     const [rows] = await pool.query(
       `SELECT l.*, u.nama_user, u.nip, c.nama_cabang,
               TIME_FORMAT(l.waktu_laporan, '%H:%i') AS waktu_laporan
        FROM laporan l
        JOIN user u ON l.id_user = u.id_user
        JOIN cabang c ON l.id_cabang = c.id_cabang
-       WHERE l.id_laporan = ?`, [id]
+       WHERE l.id_laporan = ?${scope.sql}`, [id, ...scope.params]
     );
 
+    // 404 juga untuk laporan di luar cabang, agar keberadaannya tidak bocor
     if (rows.length === 0) return res.status(404).json({ message: 'Laporan tidak ditemukan' });
 
     const [fotos] = await pool.query(
@@ -160,7 +166,11 @@ export const getLaporanById = async (req, res) => {
 export const deleteLaporanAdmin = async (req, res) => {
   const { id } = req.params;
   try {
-    await pool.query('DELETE FROM laporan WHERE id_laporan = ?', [id]);
+    const scope = scopeSql(await getScope(req), 'id_cabang');
+    const [result] = await pool.query(
+      `DELETE FROM laporan WHERE id_laporan = ?${scope.sql}`, [id, ...scope.params]
+    );
+    if (result.affectedRows === 0) return res.status(404).json({ message: 'Laporan tidak ditemukan' });
     res.json({ message: 'Laporan berhasil dihapus (admin)' });
   } catch (err) {
     res.status(500).json({ message: 'Gagal hapus laporan', error: err.message });
@@ -323,6 +333,7 @@ export const getRecentArsip = async (req, res) => {
   const { jenis, id_cabang, dari, sampai } = req.query;
 
   try {
+    const scope = scopeSql(await getScope(req));
     let sql = `
       SELECT l.*, u.nama_user, u.nip, c.nama_cabang,
              GROUP_CONCAT(f.foto_path) AS foto_list
@@ -334,6 +345,9 @@ export const getRecentArsip = async (req, res) => {
     `;
 
     const params = [];
+
+    sql += scope.sql;
+    params.push(...scope.params);
 
     if (dari) {
       sql += ' AND l.tanggal_laporan >= ?';

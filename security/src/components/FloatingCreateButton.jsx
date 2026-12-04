@@ -1,16 +1,19 @@
 import React from 'react';
 import { Plus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { currentTheme } from '../utils/cabangTheme';
 
 const FloatingCreateButton = () => {
   const navigate = useNavigate();
+  const theme = currentTheme();
 
   return (
     <button
-      className="fixed bottom-24 right-6 bg-gradient-to-r from-purple-600 to-blue-600 text-white p-4 rounded-full shadow-lg hover:scale-105 transition-transform"
+      aria-label="Buat laporan"
+      className={`fixed bottom-24 right-6 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition ${theme.solid} ${theme.hover}`}
       onClick={() => navigate('/create')}
     >
-      <Plus className="w-6 h-6" />
+      <Plus className="h-6 w-6" />
     </button>
   );
 };

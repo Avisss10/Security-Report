@@ -3,6 +3,7 @@ import axios from '../../utils/axiosInstance';
 import ArchiveTable from './ArcTable';
 import ArcSearch from './arcSearch';
 import ArcHeader from './arcHeader';
+import { ui } from '../../styles/ui';
 
 const Archive = () => {
   const [laporan, setLaporan] = useState([]);
@@ -115,42 +116,31 @@ const Archive = () => {
     }
 
     return (
-      <div className="filter-description-container" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '10px' }}>
+      <div className="flex flex-wrap gap-2">
         {descriptions.map((desc, index) => (
           <div
             key={index}
-            className="filter-badge"
-            style={{
-              backgroundColor: '#6f42c1',
-              color: 'white',
-              padding: '5px 10px',
-              borderRadius: '15px',
-              fontSize: '0.9rem',
-              fontWeight: '500',
-              boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
-            }}
+            className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 text-xs font-medium text-white"
             title={desc.label + ': ' + desc.value}
           >
-            <strong>{desc.label}:</strong> {desc.value}
+            <strong className="font-semibold">{desc.label}:</strong> {desc.value}
           </div>
         ))}
       </div>
     );
   };
 
-return (
-    <div className="archive-wrapper">
+  return (
+    <div className="space-y-6">
       <ArcHeader/>
       <ArcSearch
         filter={currentFilter}
         onSearch={handleFilterSearch}
       />
-      <div className="filter-description">
-        {renderFilterDescription()}
-      </div>
+      {renderFilterDescription()}
       {loading ? (
-        <div className="table-loading">
-          <div className="loading-spinner"></div>
+        <div className={ui.loadingWrap}>
+          <div className={ui.spinner}></div>
         </div>
       ) : (
         <ArchiveTable laporan={filtered} onDelete={handleDelete} />

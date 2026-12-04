@@ -6,6 +6,7 @@ import { useLocation } from 'react-router-dom';
 import ReportCard from '../components/ReportCard';
 import FloatingCreateButton from '../components/FloatingCreateButton';
 import LoadingSpinner from '../components/LoadingSpinner';
+import { currentTheme } from '../utils/cabangTheme';
 import Header from '../components/Header';
 import 'react-toastify/dist/ReactToastify.css';
 import '../styles/toastStyles.css';
@@ -16,6 +17,7 @@ const Dashboard = () => {
   const id_user = localStorage.getItem('id_user');
   const id_cabang = localStorage.getItem('id_cabang');
   const mainRef = useRef(null);
+  const theme = currentTheme();
   const location = useLocation();
 
   const fetchLaporan = async () => {
@@ -39,7 +41,7 @@ const Dashboard = () => {
       await axios.delete(`http://localhost:5000/api/laporan/${id_laporan}/${id_user}`);
       fetchLaporan();
       toast.success('Laporan berhasil dihapus', {
-        style: { backgroundColor: '#7c3aed', color: 'white' },
+        style: { backgroundColor: '#4f46e5', color: 'white' },
       });
     } catch (err) {
       toast.error(err.response?.data?.message || 'Gagal hapus laporan', {
@@ -61,11 +63,23 @@ const Dashboard = () => {
   return (
     <>
       <Header />
-      <main ref={mainRef} className="pt-28 px-4 overflow-auto max-h-screen">
+      <main ref={mainRef} className="mx-auto max-w-2xl overflow-auto px-4 pb-32 pt-20 max-h-screen">
+        <section className={`mb-6 rounded-2xl p-5 text-white shadow-lg ${theme.solid} ${theme.shadow}`}>
+          <p className="text-sm text-indigo-100">Selamat bertugas,</p>
+          <h1 className="mt-0.5 text-xl font-semibold tracking-tight">{localStorage.getItem('nama_user') || '-'}</h1>
+          <p className="mt-1 text-xs text-indigo-100">{localStorage.getItem('nama_cabang') || '-'}</p>
+          <div className="mt-4 inline-flex items-baseline gap-2 rounded-xl bg-white/15 px-4 py-2">
+            <span className="text-2xl font-bold">{loading ? '–' : laporan.length}</span>
+            <span className="text-xs text-indigo-50">laporan hari ini</span>
+          </div>
+        </section>
+
         {loading ? (
           <LoadingSpinner />
         ) : laporan.length === 0 ? (
-          <p className="text-sm text-gray-500 mt-4">Belum ada laporan hari ini.</p>
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+            Belum ada laporan hari ini.
+          </div>
         ) : (
           laporan.map((lapor) => (
             <ReportCard

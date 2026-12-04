@@ -1,6 +1,6 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 import { BiPencil, BiTrash } from 'react-icons/bi';
-import '../../styles/cabContent.css';
+import { ui } from '../../styles/ui';
 import EditCabangModal from './cabEdit';
 import DelConfirm from '../delConfirm';
 import axios from '../../utils/axiosInstance';
@@ -117,36 +117,38 @@ const CabContent = forwardRef ((props, ref) => {
 
   return (
     <>
-      <div className="cab-content">
-        <div className="cabang-table-container">
-          <table className="cabang-table">
-            <thead>
+      <div className={ui.card}>
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-slate-200">
+            <thead className="bg-slate-50">
               <tr>
-                <th>ID</th>
-                <th>Nama Cabang</th>
-                <th>Alamat Cabang</th>
-                <th>Action</th>
+                <th className={ui.th}>ID</th>
+                <th className={ui.th}>Nama Cabang</th>
+                <th className={ui.th}>Alamat Cabang</th>
+                <th className={ui.th}>Action</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-100 bg-white">
               {cabangData.map((cabang) => (
-                <tr key={cabang.id}>
-                  <td>{cabang.id}</td>
-                  <td>{cabang.namaCabang}</td>
-                  <td>{cabang.alamatCabang}</td>
-                  <td className="btn-group">
-                    <button
-                      className="edit-btn"
-                      onClick={() => handleOpenEditModal(cabang)}
-                    >
-                      <BiPencil className="edit-icon" /> Edit
-                    </button>
-                    <button
-                      className="delete-btn"
-                      onClick={() => handleOpenDeleteModal(cabang)}
-                    >
-                      <BiTrash className="delete-icon" /> Delete
-                    </button>
+                <tr key={cabang.id} className="hover:bg-slate-50">
+                  <td className={ui.td}>{cabang.id}</td>
+                  <td className={`${ui.td} font-medium text-slate-900`}>{cabang.namaCabang}</td>
+                  <td className={`${ui.td} max-w-md`}>{cabang.alamatCabang}</td>
+                  <td className={ui.td}>
+                    <div className="flex gap-1">
+                      <button
+                        className={ui.btnGhost}
+                        onClick={() => handleOpenEditModal(cabang)}
+                      >
+                        <BiPencil /> Edit
+                      </button>
+                      <button
+                        className={ui.btnGhostDanger}
+                        onClick={() => handleOpenDeleteModal(cabang)}
+                      >
+                        <BiTrash /> Delete
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

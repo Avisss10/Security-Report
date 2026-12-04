@@ -21,6 +21,9 @@ instance.interceptors.request.use(
 instance.interceptors.response.use(
   (response) => response,
   (error) => {
+    // Gagal login bukan sesi habis: biarkan login.jsx menampilkan pesannya sendiri
+    if (error.config?.url?.endsWith('/auth/login')) return Promise.reject(error);
+
     // Cek error token expired/invalid
     if (
       error.response &&

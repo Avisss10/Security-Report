@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useRef } from 'react';
 import SecHeader from './secHeader';
-import "../../styles/secHeader.css";
+import { ui } from '../../styles/ui';
 const SecContent = lazy(() => import('./secContent'));
 
 const Security = () => {
@@ -12,12 +12,12 @@ const Security = () => {
   };
 
   return (
-    <div>
+    <div className="space-y-6">
       <SecHeader onAddSecurity={handleAddSecurity} />
-      <Suspense 
+      <Suspense
         fallback={
-          <div className="table-loading">
-            <div className="loading-spinner"></div>
+          <div className={ui.loadingWrap}>
+            <div className={ui.spinner}></div>
           </div>
         }>
         <SecContent ref={secContentRef} />

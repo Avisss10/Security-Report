@@ -1,56 +1,54 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Shield } from 'lucide-react';
+import { LayoutDashboard, UserRound } from 'lucide-react';
+import { currentTheme } from '../utils/cabangTheme';
+
+const navItems = [
+  { name: 'Dashboard', path: '/dashboard', Icon: LayoutDashboard },
+  { name: 'Profile', path: '/profile', Icon: UserRound },
+];
 
 const Header = () => {
   const location = useLocation();
-
-  const navItems = [
-    { name: 'Dashboard', path: '/dashboard' },
-    { name: 'Profile', path: '/profile' },
-  ];
+  const theme = currentTheme();
 
   const isActive = (path) => {
     return location.pathname === path || (path === '/dashboard' && location.pathname === '/');
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-white shadow-sm z-50">
-      <div className="px-0 pt-3 pb-0">
-        {/* Logo horizontal */}
-        <div className="flex items-center justify-center space-x-2">
-          <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
-            <Shield className="w-5 h-5 text-white" />
-          </div>
-          <div className="leading-tight">
-            <div className="text-sm font-bold text-purple-600">SECURITY</div>
-            <div className="text-sm text-purple-500 font-bold">REPORT</div>
-          </div>
+    <>
+      {/* Top bar */}
+      <header className="fixed inset-x-0 top-0 z-40 bg-white/80 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-2xl items-center gap-2.5 px-4">
+          <img src="/telkom-logo.png" alt="Telkom Indonesia" className="h-7" />
+          <span className="text-sm font-semibold tracking-tight text-slate-900">Security Report</span>
         </div>
+      </header>
 
-        {/* Tab navigation below logo */}
-        <div className="mt-4 border-b border-gray-200">
-          <div className="flex justify-around">
-            {navItems.map((item) => (
+      {/* Bottom navigation */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-2xl justify-around px-6">
+          {navItems.map(({ name, path, Icon }) => {
+            const active = isActive(path);
+            return (
               <Link
-                key={item.name}
-                to={item.path}
-                className={`flex flex-col items-center pb-2 transition-all duration-200 ${
-                  isActive(item.path) ? 'text-black font-semibold' : 'text-gray-600'
+                key={name}
+                to={path}
+                className={`flex flex-col items-center justify-center gap-1 text-xs font-medium transition ${
+                  active ? theme.text : 'text-slate-400 hover:text-slate-700'
                 }`}
               >
-                <span className="text-sm">{item.name}</span>
-                <div
-                  className={`mt-1 h-1 w-6 rounded-full ${
-                    isActive(item.path) ? 'bg-purple-600' : 'bg-transparent'
-                  }`}
-                ></div>
+                <span className={`flex h-8 w-14 items-center justify-center rounded-full transition ${active ? theme.soft : ''}`}>
+                  <Icon className="h-5 w-5" />
+                </span>
+                {name}
               </Link>
-            ))}
-          </div>
+            );
+          })}
         </div>
-      </div>
-    </header>
+      </nav>
+    </>
   );
 };
 
