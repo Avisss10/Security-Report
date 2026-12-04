@@ -38,7 +38,8 @@ const Login = ({ onLogin }) => {
         navigate('/dashboard');
       }, 1000);
     } catch (err) {
-      if (err.response && err.response.status === 401) {
+      // 401 = password salah, 404 = NIP tidak ditemukan (keduanya tampil sama)
+      if (err.response && (err.response.status === 401 || err.response.status === 404)) {
         toast.error('NIP atau Password salah.');
       } else {
         toast.error('Server error, silakan coba lagi.');

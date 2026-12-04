@@ -6,6 +6,8 @@ import Security from './components/security/security';
 import Cabang from './components/cabang/cabang';
 import Login from './components/login';
 import Archive from './components/archive/Archive';
+import Profile from './components/profile/profile';
+import KelolaAdmin from './components/admin/kelolaAdmin';
 
 // Komponen layout dashboard dengan sidebar (di luar App agar tidak di-mount ulang tiap render)
 const DashboardLayout = ({ children, onLogout }) => (
@@ -103,6 +105,22 @@ const App = () => {
           path="/archive"
           element={
             <ProtectedRoute element={<DashboardLayout onLogout={handleLogout}><Archive /></DashboardLayout>} />
+          }
+        />
+
+        {/* Kelola Admin */}
+        <Route
+          path="/kelola-admin"
+          element={
+            <ProtectedRoute element={<DashboardLayout onLogout={handleLogout}><KelolaAdmin /></DashboardLayout>} />
+          }
+        />
+
+        {/* Profile Admin */}
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute element={<DashboardLayout onLogout={handleLogout}><Profile /></DashboardLayout>} />
           }
         />
 

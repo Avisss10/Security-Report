@@ -5,6 +5,8 @@ import {
   BiShieldAlt,
   BiBuilding,
   BiArchive,
+  BiUser,
+  BiUserCheck,
   BiLogOut
 } from 'react-icons/bi';
 
@@ -18,6 +20,7 @@ const navItem = (active) =>
 const Sidebar = () => {
   const location = useLocation();
   const isDashboard = location.pathname === '/dashboard' || location.pathname === '/';
+  const isSuper = JSON.parse(localStorage.getItem('user') || '{}').id_level === 3;
 
   return (
     <aside className="flex h-screen w-64 shrink-0 flex-col border-r border-slate-200/80 bg-white">
@@ -43,6 +46,16 @@ const Sidebar = () => {
         <Link to="/archive" className={navItem(location.pathname === '/archive')}>
           <BiArchive className="text-lg" />
           Archive
+        </Link>
+        {isSuper && (
+          <Link to="/kelola-admin" className={navItem(location.pathname === '/kelola-admin')}>
+            <BiUserCheck className="text-lg" />
+            Kelola Admin
+          </Link>
+        )}
+        <Link to="/profile" className={navItem(location.pathname === '/profile')}>
+          <BiUser className="text-lg" />
+          Profile
         </Link>
 
         <Link
